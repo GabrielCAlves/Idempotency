@@ -2,10 +2,14 @@
 const serverCache = new Map(); // simula tabela `idempotency_keys` no servidor
 let pendingFailures = 0; // p/ demonstrar retry após falha de rede
 
+// Agenda uma falha para que a próxima operação simule uma resposta perdida.
 export function simulateNextFailure() {
   pendingFailures++;
 }
 
+// Reutiliza respostas em cache ou simula a criação e o armazenamento do resultado.
+// Também pode simular a perda da resposta depois de armazená-la.
+// É async para aguardar a latência simulada e retornar uma Promise ao chamador.
 export async function processPayment({ idempotencyKey, payload }) {
   // 🔁 Se a chave já foi processada, devolve a MESMA resposta em cache
   if (serverCache.has(idempotencyKey)) {

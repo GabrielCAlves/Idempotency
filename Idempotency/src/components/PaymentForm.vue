@@ -10,6 +10,7 @@ const simulateFailure = ref(false)
 const { loading, error, result, execute: pay, reset } =
   useIdempotentRequest(processPayment)
 
+// Prepara uma falha opcional para a próxima tentativa e envia os dados do formulário.
 function handlePay() {
   if (simulateFailure.value) {
     simulateNextFailure()
